@@ -40,7 +40,7 @@
             @if($errors->any())<div role="alert" class="mb-6 rounded-xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-700"><p class="mb-2 font-semibold">Periksa kembali data Anda.</p><ul class="list-inside list-disc">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
             {{ $slot }}
         </main>
-        <footer class="border-t border-slate-200 px-6 py-5 text-xs text-slate-400 lg:px-10">© {{ now()->year }} Poliklinik <span class="mx-2">·</span> Pelayanan kesehatan yang terhubung</footer>
+        <footer class="border-t border-slate-200 px-6 py-5 text-xs text-slate-400 lg:px-10">© {{ now()->year }} Poliklinik</footer>
     </div>
 </body>
 </html>
