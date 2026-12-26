@@ -158,3 +158,25 @@ for (const button of document.querySelectorAll('[data-toggle-password]')) {
         button.setAttribute('aria-label', `${isVisible ? 'Sembunyikan' : 'Tampilkan'} ${label}`);
     });
 }
+
+const registrationGuide = document.getElementById('registration-guide');
+const registrationGuideButton = document.querySelector('[data-registration-guide-open]');
+if (registrationGuide && registrationGuideButton) {
+    registrationGuideButton.addEventListener('click', () => {
+        registrationGuide.showModal();
+        document.documentElement.classList.add('overflow-hidden');
+    });
+    for (const button of registrationGuide.querySelectorAll('[data-registration-guide-close]')) {
+        button.addEventListener('click', () => registrationGuide.close());
+    }
+    registrationGuide.addEventListener('close', () => {
+        document.documentElement.classList.remove('overflow-hidden');
+    });
+    registrationGuide.addEventListener('click', event => {
+        if (event.target !== registrationGuide) return;
+        const bounds = registrationGuide.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) {
+            registrationGuide.close();
+        }
+    });
+}
