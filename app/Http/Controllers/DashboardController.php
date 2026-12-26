@@ -47,9 +47,9 @@ class DashboardController extends Controller
 
         return view('dashboard', [
             'cards' => [
-                ['label' => 'Pendaftaran', 'value' => (clone $registrations)->count(), 'icon' => 'registration', 'route' => 'pasien.daftar'],
-                ['label' => 'Menunggu', 'value' => (clone $registrations)->whereDoesntHave('periksas')->count(), 'icon' => 'schedule', 'route' => 'pasien.daftar'],
-                ['label' => 'Selesai', 'value' => (clone $registrations)->whereHas('periksas')->count(), 'icon' => 'history', 'route' => 'pasien.daftar'],
+                ['label' => 'Pendaftaran', 'value' => (clone $registrations)->count(), 'icon' => 'registration', 'route' => 'pasien.riwayat-poli.index'],
+                ['label' => 'Menunggu', 'value' => (clone $registrations)->whereDoesntHave('periksas')->count(), 'icon' => 'schedule', 'route' => 'pasien.riwayat-poli.index'],
+                ['label' => 'Selesai', 'value' => (clone $registrations)->whereHas('periksas')->count(), 'icon' => 'history', 'route' => 'pasien.riwayat-poli.index'],
             ],
             'items' => $registrations->with(['jadwalPeriksa.dokter.poli', 'periksas'])->orderByDesc('id')->limit(5)->get(),
         ]);

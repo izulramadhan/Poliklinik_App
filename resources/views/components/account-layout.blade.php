@@ -1,11 +1,5 @@
 @props(['user'])
 <div class="mx-auto max-w-6xl">
-    <section class="relative mb-7 overflow-hidden rounded-2xl bg-linear-to-br from-indigo-700 via-indigo-600 to-violet-600 px-6 py-7 text-white sm:px-8">
-        <div class="pointer-events-none absolute -top-20 -right-12 size-64 rounded-full border-40 border-white/5" aria-hidden="true"></div>
-        <p class="relative text-[10px] font-bold uppercase tracking-[0.2em] text-indigo-200">Pengaturan Akun</p>
-        <h2 class="relative mt-3 text-xl font-bold sm:text-2xl">Akun Anda, dalam kendali Anda.</h2>
-        <p class="relative mt-2 max-w-lg text-sm leading-6 text-indigo-100">Lengkapi profil dan kelola password untuk kenyamanan Anda menggunakan layanan Poliklinik.</p>
-    </section>
     <div class="grid items-start gap-6 lg:grid-cols-[280px_minmax(0,1fr)]">
         <aside class="panel overflow-hidden">
             <div class="flex flex-col items-center border-b border-slate-100 px-5 py-7 text-center">
