@@ -12,6 +12,7 @@ use App\Http\Controllers\Dokter\JadwalPeriksaController;
 use App\Http\Controllers\Dokter\PeriksaPasienController;
 use App\Http\Controllers\Dokter\RiwayatPasienController;
 use App\Http\Controllers\Pasien\PoliController;
+use App\Http\Controllers\Pasien\RiwayatPoliController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -55,6 +56,8 @@ Route::middleware(['auth', 'role:pasien'])->prefix('pasien')->group(function ():
     Route::get('/dashboard', [DashboardController::class, 'pasien'])->name('pasien.dashboard');
     Route::get('/daftar', [PoliController::class, 'get'])->name('pasien.daftar');
     Route::post('/daftar', [PoliController::class, 'submit'])->name('pasien.daftar.submit');
+    Route::get('/riwayat-poli', [RiwayatPoliController::class, 'index'])->name('pasien.riwayat-poli.index');
+    Route::get('/riwayat-poli/{id}', [RiwayatPoliController::class, 'show'])->whereNumber('id')->name('pasien.riwayat-poli.show');
 });
 
 Route::middleware(['auth', 'role:dokter'])->prefix('dokter')->group(function (): void {

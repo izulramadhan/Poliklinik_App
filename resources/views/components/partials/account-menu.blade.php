@@ -19,12 +19,12 @@
         <nav class="space-y-1 p-2" aria-label="Menu akun">
             <a href="{{ route('profile.edit') }}" class="flex items-center gap-3 rounded-xl px-3 py-3 transition hover:bg-indigo-50 focus-visible:outline-indigo-600">
                 <span class="step-icon"><x-menu-icon name="profile" /></span>
-                <span><span class="block text-sm font-semibold text-slate-800">Profil Saya</span><span class="mt-0.5 block text-xs text-slate-500">Kelola informasi pribadi</span></span>
+                <span><span class="block text-sm font-semibold text-slate-800">Profil Saya</span><span class="mt-0.5 block text-xs text-slate-500"></span></span>
             </a>
-            <a href="{{ route('profile.password.edit') }}" class="flex items-center gap-3 rounded-xl px-3 py-3 transition hover:bg-indigo-50 focus-visible:outline-indigo-600">
+            <!-- <a href="{{ route('profile.password.edit') }}" class="flex items-center gap-3 rounded-xl px-3 py-3 transition hover:bg-indigo-50 focus-visible:outline-indigo-600">
                 <span class="step-icon"><x-menu-icon name="password" /></span>
                 <span><span class="block text-sm font-semibold text-slate-800">Ganti Password</span><span class="mt-0.5 block text-xs text-slate-500">Jaga keamanan akun Anda</span></span>
-            </a>
+            </a> -->
         </nav>
         <form method="POST" action="{{ route('logout') }}" class="border-t border-slate-100 p-2">
             @csrf

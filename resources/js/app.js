@@ -2,6 +2,23 @@ const registration = document.querySelector('[data-registration-form]');
 if (registration) {
     const poli = registration.querySelector('#id_poli');
     const jadwal = registration.querySelector('#id_jadwal');
+    const visitDate = registration.querySelector('#tanggal_periksa');
+    const validateVisitDate = () => {
+        const day = jadwal.selectedOptions[0]?.dataset.day;
+        const selectedDate = new Date(`${visitDate.value}T00:00:00`);
+        visitDate.setCustomValidity(day !== undefined && visitDate.value && selectedDate.getDay() !== Number(day) ? 'Pilih tanggal sesuai hari praktik dokter.' : '');
+    };
+    const updateVisitDate = () => {
+        const day = jadwal.selectedOptions[0]?.dataset.day;
+        if (day === undefined) { visitDate.setCustomValidity(''); return; }
+        const currentDate = new Date(`${visitDate.value}T00:00:00`);
+        if (!visitDate.value || visitDate.value < visitDate.min || currentDate.getDay() !== Number(day)) {
+            const nextDate = new Date(`${visitDate.min}T00:00:00`);
+            nextDate.setDate(nextDate.getDate() + (Number(day) - nextDate.getDay() + 7) % 7);
+            visitDate.value = `${nextDate.getFullYear()}-${String(nextDate.getMonth() + 1).padStart(2, '0')}-${String(nextDate.getDate()).padStart(2, '0')}`;
+        }
+        validateVisitDate();
+    };
     const updateSchedules = () => {
         for (const option of jadwal.options) {
             if (!option.value) continue;
@@ -9,7 +26,10 @@ if (registration) {
             option.disabled = option.hidden;
         }
         if (jadwal.selectedOptions[0]?.disabled) jadwal.value = '';
+        updateVisitDate();
     };
+    visitDate.addEventListener('change', validateVisitDate);
+    jadwal.addEventListener('change', updateVisitDate);
     poli.addEventListener('change', updateSchedules);
     updateSchedules();
 }
@@ -136,5 +156,27 @@ for (const button of document.querySelectorAll('[data-toggle-password]')) {
         button.setAttribute('aria-pressed', String(isVisible));
         const label = document.querySelector(`label[for="${input.id}"]`).textContent.replace('*', '').trim().toLowerCase();
         button.setAttribute('aria-label', `${isVisible ? 'Sembunyikan' : 'Tampilkan'} ${label}`);
+    });
+}
+
+const registrationGuide = document.getElementById('registration-guide');
+const registrationGuideButton = document.querySelector('[data-registration-guide-open]');
+if (registrationGuide && registrationGuideButton) {
+    registrationGuideButton.addEventListener('click', () => {
+        registrationGuide.showModal();
+        document.documentElement.classList.add('overflow-hidden');
+    });
+    for (const button of registrationGuide.querySelectorAll('[data-registration-guide-close]')) {
+        button.addEventListener('click', () => registrationGuide.close());
+    }
+    registrationGuide.addEventListener('close', () => {
+        document.documentElement.classList.remove('overflow-hidden');
+    });
+    registrationGuide.addEventListener('click', event => {
+        if (event.target !== registrationGuide) return;
+        const bounds = registrationGuide.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) {
+            registrationGuide.close();
+        }
     });
 }

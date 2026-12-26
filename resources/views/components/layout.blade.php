@@ -14,13 +14,14 @@
     @include('components.partials.sidebar')
     <div class="flex min-h-screen flex-col md:pl-64">
         <header class="flex min-h-20 items-center justify-between gap-4 border-b border-slate-200 bg-white px-6 lg:px-10">
-            <div class="flex items-center gap-3 text-sm"><span class="font-semibold text-indigo-700">Poliklinik</span><span class="text-slate-300">/</span><span class="text-slate-500">{{ $title }}</span></div>
+            <div class="flex min-w-0 items-center gap-3 text-sm"><span class="shrink-0 font-semibold text-indigo-700">Poliklinik</span><span class="text-slate-300">/</span><span class="truncate text-slate-500">{{ $title }}</span></div>
             @include('components.partials.account-menu')
         </header>
         <nav class="flex gap-2 overflow-x-auto border-b border-slate-200 bg-white p-3 text-sm md:hidden" aria-label="Navigasi seluler">
             <a href="{{ route(auth()->user()->role.'.dashboard') }}" @if(request()->routeIs(auth()->user()->role.'.dashboard')) aria-current="page" @endif class="btn-secondary"><x-menu-icon name="dashboard" /> Dashboard</a>
             @if(auth()->user()->role === 'pasien')
                 <a href="{{ route('pasien.daftar') }}" class="btn-secondary"><x-menu-icon name="registration" /> Daftar Poli</a>
+                <a href="{{ route('pasien.riwayat-poli.index') }}" class="btn-secondary"><x-menu-icon name="history" /> Riwayat Pendaftaran Poli</a>
             @elseif(auth()->user()->role === 'admin')
                 <a href="{{ route('polis.index') }}" class="btn-secondary"><x-menu-icon name="clinic" /> Manajemen Poli</a>
                 <a href="{{ route('dokter.index') }}" class="btn-secondary"><x-menu-icon name="doctor" /> Manajemen Dokter</a>

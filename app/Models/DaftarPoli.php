@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['id_pasien', 'id_jadwal', 'keluhan', 'no_antrian'])]
+#[Fillable(['id_pasien', 'id_jadwal', 'keluhan', 'no_antrian', 'tanggal_periksa'])]
 class DaftarPoli extends Model
 {
     /** @use HasFactory<DaftarPoliFactory> */
@@ -36,6 +36,7 @@ class DaftarPoli extends Model
     {
         return [
             'no_antrian' => 'integer',
+            'tanggal_periksa' => 'date',
         ];
     }
 }
